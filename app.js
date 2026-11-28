@@ -63,17 +63,16 @@ function setupMotion(){
 }
 function setupMusic(){
  const audio=$('holiday-audio'),button=$('music-toggle'),status=$('music-status');
+ let waitingForGesture=true;
  audio.volume=.20;
- button.addEventListener('click',async()=>{if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){status.textContent='Tap the audio player to start the music.';}});
- audio.addEventListener('playing',()=>{button.textContent='Ⅱ Pause music';button.setAttribute('aria-pressed','true');status.textContent='Playing softly in the background. Adjust the volume or pause any time.';});
- audio.addEventListener('pause',()=>{button.textContent='♪ Play holiday music';button.setAttribute('aria-pressed','false');status.textContent='Music paused.';});
- audio.addEventListener('ended',()=>{button.textContent='↻ Play again';button.setAttribute('aria-pressed','false');status.textContent='Hope that added a little cheer. Play again whenever you like.';});
- audio.addEventListener('error',()=>{status.textContent='The music could not load. Please try refreshing the page.';});
+ button.addEventListener('click',async()=>{waitingForGesture=false;if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){status.textContent='Tap the audio player to start the music.';}});
+ audio.addEventListener('playing',()=>{waitingForGesture=false;button.textContent='Ⅱ Pause music';button.setAttribute('aria-pressed','true');status.textContent='Playing softly in the background. Adjust the volume or pause any time.';});
+ audio.addEventListener('pause',()=>{waitingForGesture=false;button.textContent='♪ Play holiday music';button.setAttribute('aria-pressed','false');status.textContent='Music paused.';});
+ audio.addEventListener('ended',()=>{waitingForGesture=false;button.textContent='↻ Play again';button.setAttribute('aria-pressed','false');status.textContent='Hope that added a little cheer. Play again whenever you like.';});
+ audio.addEventListener('error',()=>{waitingForGesture=false;status.textContent='The music could not load. Please try refreshing the page.';});
  $('volume').addEventListener('input',()=>{audio.volume=Number($('volume').value)/100;});
  audio.addEventListener('volumechange',()=>{$('volume').value=Math.round(audio.volume*100);});
- let waitingForGesture=false;
- const tryStart=()=>{if(!waitingForGesture)return;audio.play().then(()=>{waitingForGesture=false;}).catch(()=>{});};
- audio.addEventListener('playing',()=>{waitingForGesture=false;});
+ const tryStart=()=>{if(!waitingForGesture)return;audio.play().catch(()=>{if(waitingForGesture)status.textContent='Holiday music will start after your first tap or key press. You can also press Play.';});};
  document.addEventListener('pointerdown',event=>{if(!event.target.closest('.music-section'))tryStart();});
  document.addEventListener('keydown',event=>{if(!event.target.closest('.music-section'))tryStart();});
  tryStart();
