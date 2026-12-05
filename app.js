@@ -1,6 +1,8 @@
 'use strict';
 const FEED='https://docs.google.com/spreadsheets/d/e/2PACX-1vRdG78w6csiqzQtWUCGQGTCCaOSB_WDrVk2yGeITPcoXWi98jtQZmcU6WcIU_cQ5uxA0xCEcgUwdY5i/pub?output=csv';
 const $=id=>document.getElementById(id);
+// Preserve the form's local date and time for visitors in every time zone.
+const submissionFormat=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeStyle:'short',timeZone:'UTC'});
 let allSightings=[],map,markerLayer,filter='all',feedAvailable=false;
 function setupMap(){
  if(!window.L){$('map').textContent='The map could not load. You can still browse the sightings list below or add a sighting.';return;}
@@ -49,8 +51,16 @@ async function loadSightings(){
   allSightings=result.items.filter(s=>s.season===2026);
   const current=allSightings.filter(s=>s.season===2026),santas=current.filter(s=>s.type==='santa').length,snowmen=current.filter(s=>s.type==='snowman').length;
   $('santa-count').textContent=santas;$('snowman-count').textContent=snowmen;
+  const submitted=$('latest-submission');
+  if(result.latestSubmission){
+   const time=document.createElement('time');
+   time.dateTime=result.latestSubmission;
+   time.textContent=submissionFormat.format(new Date(result.latestSubmission+'Z'))+' Central';
+   submitted.replaceChildren('Last sighting submitted ',time);
+  }
+  submitted.hidden=!result.latestSubmission;
   const comparison=Sightings.compare(santas);$('comparison-title').textContent=comparison.title;$('comparison-copy').textContent=comparison.copy;$('season-progress').value=Math.min(santas,115);
-  $('feed-status').textContent=`Updated ${new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'}).format(new Date())} Central. ${result.pending?`${result.pending} new report(s) awaiting a mapped location. `:''}${current.length?'Choose a type to explore.':'2026 is open! No sightings yet—add the first giant Santa or snowman.'}`;
+  $('feed-status').textContent=`${result.pending?`${result.pending} new report(s) awaiting a mapped location. `:''}${current.length?'Choose a type to explore.':'2026 is open! No sightings yet—add the first giant Santa or snowman.'}`;
   $('trend-copy').textContent=santas>115?`The community has now reported ${santas} Santa locations in 2026, exceeding last year's 115. That's growth in reported sightings; more participation can contribute, too.`:"Will this season beat 115 Santas? We're counting together. An early-season total is still growing, so fewer sightings today does not mean fewer Santas this winter.";
  }catch(e){
   console.warn('Sightings feed unavailable:',e.message);
