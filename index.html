@@ -11,7 +11,16 @@
 <link rel="stylesheet" href="style.css?v=20261113-mobile-map">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script defer src="model.js?v=20261203-sighting-time"></script><script defer src="app.js?v=20261203-sighting-time"></script><style>@media(max-width:700px){.intro h1{font-size:23px}}</style>
+<script defer src="model.js?v=20261203-sighting-time"></script><script defer src="app.js?v=20261203-sighting-time"></script><style>
+@media (max-width:700px) {
+  .site-header nav { padding-bottom:12px; }
+  .intro { padding-block:14px; row-gap:6px; }
+  .intro h1 { font-size:23px; }
+  .intro > p:not(.eyebrow) { margin-top:4px; margin-bottom:12px; }
+  .intro > p.fine-print { margin-bottom:6px; }
+  .scoreboard { padding-top:18px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to map and sightings</a>
