@@ -27,7 +27,9 @@ function showMarkers(){
    const box=document.createElement('div');
    const heading=document.createElement('strong');heading.textContent=`${emoji} ${title}`;
    const address=document.createElement('p');address.textContent=s.address;
-   const name=document.createElement('p');name.textContent=`Spotted by ${s.name} · ${s.season}`;
+   const name=document.createElement('p');
+   if(s.source==='monroe'){const src=document.createElement('a');src.href='https://monroestreettattler.com/santa-map.html';src.target='_blank';src.rel='noopener';src.textContent='Monroe Street Tattler';name.append('From the ',src,' map');}
+   else name.textContent=`Spotted by ${s.name} · ${s.season}`;
    const link=document.createElement('a');link.href=directions;link.target='_blank';link.rel='noopener';link.textContent='Get directions ↗';
    box.append(heading,address,name,link);
    L.marker([s.lat,s.lng],{pane:s.type==='santa'?'santaMarkers':'markerPane',title:`${title}: ${s.address}`,icon:L.divIcon({className:`sighting-marker ${s.type}`,html:emoji,iconSize:[36,42],iconAnchor:[18,36]})}).bindPopup(box).addTo(markerLayer);
@@ -39,6 +41,16 @@ function showMarkers(){
  $('map-count').textContent=unavailable?'Current season unavailable':`${data.length} ${data.length===1?'display':'displays'} · ${season}${season===2025?' archive':''}`;
  if(data.length===0){const p=document.createElement('p');p.textContent=unavailable?'The current feed is unavailable. Please try Refresh sightings.':season===2025?'No snowmen were tracked in the 2025 archive.':'Nothing here yet. Add one!';$('sightings-list').append(p);}
 }
+// Add Santas from the Monroe Street Tattler map that aren't already in our sheet.
+// Same house number nearby, or practically the same spot, counts as already reported.
+function monroeStreetExtras(ours){
+ if(typeof MONROE_STREET_SANTAS==='undefined')return [];
+ const houseNumber=a=>(String(a).match(/^\s*(\d+)/)||[])[1];
+ const near=(a,b,m)=>Math.hypot((a.lat-b.lat)*111000,(a.lng-b.lng)*81000)<m;
+ const santas=ours.filter(s=>s.type==='santa');
+ return MONROE_STREET_SANTAS.map(([address,lat,lng])=>({season:2026,type:'santa',lat,lng,address,source:'monroe'}))
+  .filter(m=>!santas.some(s=>near(s,m,15)||(near(s,m,150)&&houseNumber(s.address)===houseNumber(m.address))));
+}
 async function fetchWithTimeout(url,timeout=16000){const c=new AbortController(),id=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(`HTTP ${r.status}`);return await r.text();}finally{clearTimeout(id);}}
 async function loadSightings(){
  $('refresh').disabled=true;$('feed-status').textContent='Loading sightings…';
@@ -49,6 +61,7 @@ async function loadSightings(){
   const result=Sightings.normalize(parsed.data);feedAvailable=true;
   // Only fresh reports for this season appear on the map.
   allSightings=result.items.filter(s=>s.season===2026);
+  allSightings.push(...monroeStreetExtras(allSightings));
   const current=allSightings.filter(s=>s.season===2026),santas=current.filter(s=>s.type==='santa').length,snowmen=current.filter(s=>s.type==='snowman').length;
   $('santa-count').textContent=santas;$('snowman-count').textContent=snowmen;
   const submitted=$('latest-submission');
