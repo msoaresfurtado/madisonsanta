@@ -1,4 +1,3 @@
-(function(root){
 'use strict';
 const CURRENT_SEASON=2026, BASELINE=115;
 function seasonOf(timestamp){
@@ -9,7 +8,7 @@ function seasonOf(timestamp){
  if(month<1||month>12)return null;
  return month===1?y-1:y;
 }
-// The response sheet publishes Madison wall-clock time without a UTC offset.
+// sheet timestamps are local time with no offset
 function submissionDateTime(timestamp){
  const match=timestamp.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}) (\d{1,2}):(\d{2}):(\d{2})$/);
  if(!match)return null;
@@ -45,6 +44,4 @@ function compare(n){
  if(n===BASELINE)return {title:"Tied with last year at 115",copy:'One more Santa and it’s a new record.'};
  return {title:`${BASELINE+1-n} more to set a new record`,copy:`${n} so far. Last year ended at 115.`};
 }
-const api={normalize,seasonOf,compare,CURRENT_SEASON,BASELINE};
-if(typeof module!=='undefined')module.exports=api;else root.Sightings=api;
-})(typeof globalThis!=='undefined'?globalThis:this);
+const Sightings={normalize,compare};
