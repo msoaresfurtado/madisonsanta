@@ -42,14 +42,16 @@ function showMarkers(){
  if(data.length===0){const p=document.createElement('p');p.textContent=unavailable?'The current feed is unavailable. Please try Refresh sightings.':season===2025?'No snowmen were tracked in the 2025 archive.':'Nothing here yet. Add one!';$('sightings-list').append(p);}
 }
 // Add Santas from the Monroe Street Tattler map that aren't already in our sheet.
-// Same house number nearby, or practically the same spot, counts as already reported.
+// Same house number nearby counts as already reported. Distance alone only matches
+// our entries with no house number (e.g. a business name), since their map stacks
+// some neighboring houses on one point.
 function monroeStreetExtras(ours){
  if(typeof MONROE_STREET_SANTAS==='undefined')return [];
  const houseNumber=a=>(String(a).match(/^\s*(\d+)/)||[])[1];
  const near=(a,b,m)=>Math.hypot((a.lat-b.lat)*111000,(a.lng-b.lng)*81000)<m;
  const santas=ours.filter(s=>s.type==='santa');
  return MONROE_STREET_SANTAS.map(([address,lat,lng])=>({season:2026,type:'santa',lat,lng,address,source:'monroe'}))
-  .filter(m=>!santas.some(s=>near(s,m,15)||(near(s,m,150)&&houseNumber(s.address)===houseNumber(m.address))));
+  .filter(m=>!santas.some(s=>houseNumber(s.address)?near(s,m,150)&&houseNumber(s.address)===houseNumber(m.address):near(s,m,15)));
 }
 async function fetchWithTimeout(url,timeout=16000){const c=new AbortController(),id=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(`HTTP ${r.status}`);return await r.text();}finally{clearTimeout(id);}}
 async function loadSightings(){
