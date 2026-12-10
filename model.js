@@ -41,9 +41,9 @@ function normalize(rows){
  return {items,pending,latestSubmission};
 }
 function compare(n){
- if(n>BASELINE)return {title:`${n-BASELINE} more Santas than last year!`,copy:`${n} reported this season · ${Math.round((n-BASELINE)/BASELINE*100)}% above 2025's final count.`};
- if(n===BASELINE)return {title:"We've matched last year's 115!",copy:'One more unique Santa location will set a new community record.'};
- return {title:`${BASELINE+1-n} more to set a new record`,copy:`${n} of last year's 115 reported so far. The season is still underway.`};
+ if(n>BASELINE)return {title:`${n-BASELINE} more Santas than last year!`,copy:`${n} so far this year, ${Math.round((n-BASELINE)/BASELINE*100)}% more than in 2025.`};
+ if(n===BASELINE)return {title:"Tied with last year at 115",copy:'One more Santa and it’s a new record.'};
+ return {title:`${BASELINE+1-n} more to set a new record`,copy:`${n} so far. Last year ended at 115.`};
 }
 const api={normalize,seasonOf,compare,CURRENT_SEASON,BASELINE};
 if(typeof module!=='undefined')module.exports=api;else root.Sightings=api;

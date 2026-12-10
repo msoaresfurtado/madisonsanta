@@ -37,11 +37,11 @@ function showMarkers(){
  $('sightings-list').replaceChildren(list);
  const unavailable=season===2026&&!feedAvailable;
  $('map-count').textContent=unavailable?'Current season unavailable':`${data.length} ${data.length===1?'display':'displays'} · ${season}${season===2025?' archive':''}`;
- if(data.length===0){const p=document.createElement('p');p.textContent=unavailable?'The current feed is unavailable. Please try Refresh sightings.':season===2025?'No snowmen were tracked in the 2025 archive.':'No matching sightings yet. Be the first to add one!';$('sightings-list').append(p);}
+ if(data.length===0){const p=document.createElement('p');p.textContent=unavailable?'The current feed is unavailable. Please try Refresh sightings.':season===2025?'No snowmen were tracked in the 2025 archive.':'Nothing here yet. Add one!';$('sightings-list').append(p);}
 }
 async function fetchWithTimeout(url,timeout=16000){const c=new AbortController(),id=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(`HTTP ${r.status}`);return await r.text();}finally{clearTimeout(id);}}
 async function loadSightings(){
- $('refresh').disabled=true;$('feed-status').textContent='Loading the latest sightings…';
+ $('refresh').disabled=true;$('feed-status').textContent='Loading sightings…';
  try{
   if(!window.Papa)throw new Error('CSV parser unavailable');
   const text=await fetchWithTimeout(FEED);const parsed=Papa.parse(text,{header:true,skipEmptyLines:true});
@@ -60,12 +60,12 @@ async function loadSightings(){
   }
   submitted.hidden=!result.latestSubmission;
   const comparison=Sightings.compare(santas);$('comparison-title').textContent=comparison.title;$('comparison-copy').textContent=comparison.copy;$('season-progress').value=Math.min(santas,115);
-  $('feed-status').textContent=`${result.pending?`${result.pending} new report(s) awaiting a mapped location. `:''}${current.length?'Choose a type to explore.':'2026 is open! No sightings yet—add the first giant Santa or snowman.'}`;
-  $('trend-copy').textContent=santas>115?`The community has now reported ${santas} Santa locations in 2026, exceeding last year's 115. That's growth in reported sightings; more participation can contribute, too.`:"Will this season beat 115 Santas? We're counting together. An early-season total is still growing, so fewer sightings today does not mean fewer Santas this winter.";
+  $('feed-status').textContent=`${result.pending?`${result.pending} new report(s) still being mapped. `:''}${current.length?'Filter by type above.':'No sightings yet this year. Add the first one!'}`;
+  $('trend-copy').textContent=santas>115?`${santas} Santas so far in 2026, past last year's 115.`:"Last year ended at 115 Santas. It's early, so this year's count will keep going up.";
  }catch(e){
   console.warn('Sightings feed unavailable:',e.message);
-  if(!feedAvailable){allSightings=[];$('santa-count').textContent='—';$('snowman-count').textContent='—';$('comparison-copy').textContent='Current sightings unavailable. Last year’s final count was 115.';}
-  $('feed-status').textContent=feedAvailable?'Refresh failed; showing the last successful counts from this visit. Try again shortly.':'The live feed could not load. The submission form is still available. Try Refresh sightings.';
+  if(!feedAvailable){allSightings=[];$('santa-count').textContent='…';$('snowman-count').textContent='…';$('comparison-copy').textContent='Couldn’t load this year’s sightings. Last year ended at 115.';}
+  $('feed-status').textContent=feedAvailable?'Couldn’t refresh. These are the counts from when you opened the page.':'Couldn’t load the sightings. You can still add one, or try Refresh.';
  }finally{$('refresh').disabled=false;showMarkers();}
 }
 function setupMotion(){
@@ -75,14 +75,14 @@ function setupMusic(){
  const audio=$('holiday-audio'),button=$('music-toggle'),status=$('music-status');
  let waitingForGesture=true;
  audio.volume=.20;
- button.addEventListener('click',async()=>{waitingForGesture=false;if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){status.textContent='Tap the audio player to start the music.';}});
- audio.addEventListener('playing',()=>{waitingForGesture=false;button.textContent='Ⅱ Pause music';button.setAttribute('aria-pressed','true');status.textContent='Playing softly in the background. Adjust the volume or pause any time.';});
+ button.addEventListener('click',async()=>{waitingForGesture=false;if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){status.textContent='Tap the player to start the music.';}});
+ audio.addEventListener('playing',()=>{waitingForGesture=false;button.textContent='Ⅱ Pause music';button.setAttribute('aria-pressed','true');status.textContent='Playing quietly. Pause any time.';});
  audio.addEventListener('pause',()=>{waitingForGesture=false;button.textContent='♪ Play holiday music';button.setAttribute('aria-pressed','false');status.textContent='Music paused.';});
- audio.addEventListener('ended',()=>{waitingForGesture=false;button.textContent='↻ Play again';button.setAttribute('aria-pressed','false');status.textContent='Hope that added a little cheer. Play again whenever you like.';});
- audio.addEventListener('error',()=>{waitingForGesture=false;status.textContent='The music could not load. Please try refreshing the page.';});
+ audio.addEventListener('ended',()=>{waitingForGesture=false;button.textContent='↻ Play again';button.setAttribute('aria-pressed','false');status.textContent='Song finished.';});
+ audio.addEventListener('error',()=>{waitingForGesture=false;status.textContent='The music didn’t load. Try refreshing the page.';});
  $('volume').addEventListener('input',()=>{audio.volume=Number($('volume').value)/100;});
  audio.addEventListener('volumechange',()=>{$('volume').value=Math.round(audio.volume*100);});
- const tryStart=()=>{if(!waitingForGesture)return;audio.play().catch(()=>{if(waitingForGesture)status.textContent='Holiday music will start after your first tap or key press. You can also press Play.';});};
+ const tryStart=()=>{if(!waitingForGesture)return;audio.play().catch(()=>{if(waitingForGesture)status.textContent='Music starts after you tap the page, or press Play.';});};
  document.addEventListener('pointerdown',event=>{if(!event.target.closest('.music-section'))tryStart();});
  document.addEventListener('keydown',event=>{if(!event.target.closest('.music-section'))tryStart();});
  tryStart();
