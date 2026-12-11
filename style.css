@@ -1253,15 +1253,15 @@ body {
 /* string of lights: openclipart 311781, public domain */
 .masthead-art {
   height: 112px;
-  background: url("string-lights.svg") 0 4px / 215px auto repeat-x;
+  background: url("string-lights.svg?v=2") 0 4px / 150px auto repeat-x;
 }
 .footer-lights {
   position: absolute;
   top: 4px;
   left: 0;
   right: 0;
-  height: 104px;
-  background: url("string-lights.svg") 0 0 / 215px auto repeat-x;
+  height: 72px;
+  background: url("string-lights.svg?v=2") 0 0 / 150px auto repeat-x;
   pointer-events: none;
 }
 @media (max-width: 700px) {
@@ -1270,7 +1270,19 @@ body {
   }
   .masthead-art,
   .footer-lights {
-    background-size: 175px auto;
+    background-size: 120px auto;
+  }
+}
+
+/* sleigh has to fit inside the shorter strip */
+.flying-sleigh {
+  width: 280px;
+  top: 8px;
+}
+@media (max-width: 700px) {
+  .flying-sleigh {
+    width: 220px;
+    top: 8px;
   }
 }
 
