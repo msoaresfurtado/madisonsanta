@@ -30,14 +30,14 @@ h2,
 .wordmark,
 .footer-title,
 .stat strong {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "EB Garamond", Georgia, serif;
   font-weight: 600;
   line-height: 1.16;
 }
 h1 {
   font-size: clamp(38px, 5vw, 64px);
   margin: 14px 0 20px;
-  letter-spacing: -1.7px;
+  letter-spacing: -0.5px;
 }
 h1 em {
   font-weight: 400;
@@ -405,7 +405,7 @@ fieldset {
 }
 .sleigh-postcard span {
   font:
-    italic 23px "Fraunces",
+    italic 23px "EB Garamond",
     serif;
   color: var(--red);
 }
@@ -637,7 +637,7 @@ footer small {
     padding: 28px 0 24px;
   }
   h1 {
-    letter-spacing: -1px;
+    letter-spacing: -0.3px;
   }
   .intro > p:not(.eyebrow) {
     font-size: 16px;
@@ -868,7 +868,7 @@ footer small {
 }
 h1 {
   font-size: clamp(32px, 4vw, 48px);
-  letter-spacing: -1.1px;
+  letter-spacing: -0.5px;
 }
 .intro {
   padding-top: 30px;
@@ -884,7 +884,7 @@ h1 {
 @media (max-width: 700px) {
   .intro h1 {
     font-size: 32px;
-    letter-spacing: -0.6px;
+    letter-spacing: -0.3px;
   }
   .intro > p:not(.eyebrow) {
     font-size: 15px;
@@ -1161,7 +1161,7 @@ body {
 }
 .wordmark span {
   font:
-    italic 400 15px/1.4 "Fraunces",
+    italic 400 15px/1.4 "EB Garamond",
     Georgia,
     serif;
   letter-spacing: 0.1px;
@@ -1250,23 +1250,27 @@ body {
   }
 }
 
-/* string of lights (swapped out the watercolor garland) */
+/* string of lights: openclipart 311781, public domain */
 .masthead-art {
-  background: url("string-lights.svg") 0 0 / 240px auto repeat-x;
+  height: 112px;
+  background: url("string-lights.svg") 0 4px / 215px auto repeat-x;
 }
 .footer-lights {
   position: absolute;
-  top: 0;
+  top: 4px;
   left: 0;
   right: 0;
-  height: 72px;
-  background: url("string-lights.svg") 0 0 / 240px auto repeat-x;
+  height: 104px;
+  background: url("string-lights.svg") 0 0 / 215px auto repeat-x;
   pointer-events: none;
 }
 @media (max-width: 700px) {
+  .masthead-art {
+    height: 92px;
+  }
   .masthead-art,
   .footer-lights {
-    background-size: 200px auto;
+    background-size: 175px auto;
   }
 }
 
