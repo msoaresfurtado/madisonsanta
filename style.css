@@ -813,7 +813,7 @@ footer small {
     animation: none;
   }
 }
-/* Preserve the watercolor's original proportions at every screen width. */
+/* keep image proportions */
 .masthead-art {
   height: 220px;
   max-width: 1500px;
@@ -906,7 +906,7 @@ h1 {
   }
 }
 
-/* A fine watercolor border, repeated at its natural proportions. */
+/* garland as a repeating strip */
 .masthead-art {
   height: 125px;
   max-width: none;
@@ -934,7 +934,7 @@ h1 {
     top: 72px;
   }
 }
-/* Gentle sleigh bob, independent of its journey across the page. */
+/* sleigh bob */
 .masthead-art {
   height: 145px;
 }
@@ -977,7 +977,7 @@ h1 {
     animation: none;
   }
 }
-/* Keep Santa and the introduction together as one compact group. */
+/* santa next to intro */
 .intro {
   max-width: 820px;
   margin: 0 auto;
@@ -1022,7 +1022,7 @@ h1 {
     gap: 16px;
   }
 }
-/* Sparse watercolor holly corners frame the counts. */
+/* holly corners */
 
 /* scoreboard holly corners */
 .scoreboard {
@@ -1066,7 +1066,7 @@ h1 {
   }
 }
 
-/* Keep decorative motion out of page overflow and shorten the mobile journey. */
+/* mobile: shorter sleigh path */
 html,
 
 /* more mobile fixes */
@@ -1189,7 +1189,7 @@ body {
   }
 }
 
-/* Reserve layout space for Santa so mobile copy never sits beneath the artwork. */
+/* mobile: room for santa */
 @media (max-width: 700px) {
   .intro {
     display: grid;
@@ -1227,7 +1227,7 @@ body {
   }
 }
 
-/* Give the map heading and refresh control separate rows on phones. */
+/* mobile: map heading on its own row */
 @media (max-width: 700px) {
   .map-section {
     margin-top: 28px;
@@ -1247,5 +1247,32 @@ body {
     align-self: flex-start;
     font-size: 13px;
     padding: 8px 12px;
+  }
+}
+
+/* string of lights (swapped out the watercolor garland) */
+.masthead-art {
+  background: url("string-lights.svg") 0 0 / 240px auto repeat-x;
+}
+.footer-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: url("string-lights.svg") 0 0 / 240px auto repeat-x;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .masthead-art,
+  .footer-lights {
+    background-size: 200px auto;
+  }
+}
+
+/* let the fine print run under santa on wide screens */
+@media (min-width: 701px) {
+  .intro .fine-print {
+    margin-left: -170px;
   }
 }
