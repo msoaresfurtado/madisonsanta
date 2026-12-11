@@ -1292,3 +1292,22 @@ body {
     margin-left: -170px;
   }
 }
+
+/* footer was spaced for the old garland */
+footer {
+  padding: 62px 24px 22px;
+}
+.footer-title {
+  margin: 0 0 4px;
+}
+footer > p:not(.footer-title) {
+  margin-bottom: 8px;
+}
+.footer-links {
+  margin: 8px 0 10px;
+}
+@media (max-width: 700px) {
+  footer {
+    padding: 52px 18px 20px;
+  }
+}
