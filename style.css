@@ -1253,15 +1253,15 @@ body {
 /* string of lights */
 .masthead-art {
   height: 112px;
-  background: url("string-lights.svg?v=3") 0 0 / 200px auto repeat-x;
+  background: url("string-lights.svg?v=4") 0 0 / 160px auto repeat-x;
 }
 .footer-lights {
   position: absolute;
   top: 4px;
   left: 0;
   right: 0;
-  height: 60px;
-  background: url("string-lights.svg?v=3") 0 0 / 200px auto repeat-x;
+  height: 40px;
+  background: url("string-lights.svg?v=4") 0 0 / 160px auto repeat-x;
   pointer-events: none;
 }
 @media (max-width: 700px) {
@@ -1270,7 +1270,7 @@ body {
   }
   .masthead-art,
   .footer-lights {
-    background-size: 170px auto;
+    background-size: 136px auto;
   }
 }
 
