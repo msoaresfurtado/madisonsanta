@@ -1276,13 +1276,13 @@ body {
 
 /* sleigh has to fit inside the shorter strip */
 .flying-sleigh {
-  width: 280px;
-  top: 8px;
+  width: 252px;
+  top: 22px;
 }
 @media (max-width: 700px) {
   .flying-sleigh {
-    width: 220px;
-    top: 8px;
+    width: 198px;
+    top: 18px;
   }
 }
 
